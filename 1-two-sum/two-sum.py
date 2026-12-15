@@ -1,12 +1,12 @@
 class Solution:
     def twoSum(self, nums: list[int], target: int) -> list[int]:
-        freq={}
+        from collections import defaultdict
+        freq=defaultdict(int)
         for i,num in enumerate(nums):
-            x=target-num
-            if x in freq:
-                return[i,freq[x]]
+            cn=target-num
+            if cn in freq:
+                return [freq[cn],i]
             freq[num]=i
-            
         return []
 
         
