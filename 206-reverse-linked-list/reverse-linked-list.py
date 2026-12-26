@@ -5,14 +5,15 @@
 #         self.next = next
 class Solution:
     def reverseList(self, head: ListNode | None) -> ListNode | None:
-        curr,prev=head,None
-        while curr:
-            nxt=curr.next
-            curr.next=prev
-            prev=curr
-            curr=nxt
-        return prev
-            
+        #iterative version 
+        if not head:
+            return None #case for empty linked list
+        newHead=head
+        if head.next:
+            newHead= self.reverseList(head.next) #step 1 : call till it reaches last node
+            head.next.next=head   #step 2 : make a direction from next node towards current node 
+        head.next=None #step 3 : remove old link from current
+        return newHead
 
-
+        
         
